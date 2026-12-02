@@ -1,0 +1,1645 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="dark"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Spin Club — Weekly Album Log&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Google Fonts: Fraunces (Display Serif) &amp; Inter (Clean Sans) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- SheetJS for Multi-Tab Excel (.xlsx) Import &amp; Export --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>darkMode: 'class',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>serif: ['Fraunces', 'Georgia', 'serif'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sans: ['Inter', 'system-ui', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>vinyl: {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>bg: '#0f1115',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>card: '#181b22',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>elevated: '#20242e',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>border: '#2b303d',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>amber: '#f59e0b',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>coral: '#fb7185',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Subtle vinyl groove texture and custom scrollbar */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #0f1115;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.vinyl-groove {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at center, #181b22 0%, #181b22 22%, #101217 23%, #181b22 24%, #101217 38%, #181b22 39%, #101217 55%, #181b22 56%, #0d0f13 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes spinSlow {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>from { transform: rotate(0deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>to { transform: rotate(360deg); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.group:hover .vinyl-spin-hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: spinSlow 8s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Hide horizontal scrollbar on filter pill strip */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-ms-overflow-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen bg-[#0f1115] text-stone-100 antialiased selection:bg-amber-500/30 selection:text-amber-200"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Toast Notification Banner (Non-blocking replacement for alert) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Top Sticky Navigation Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="sticky top-0 z-30 bg-[#0f1115]/90 backdrop-blur-md border-b border-[#2b303d]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Brand Identity --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-10 h-10 rounded-full vinyl-groove border border-amber-500/40 flex items-center justify-center shadow-lg shadow-amber-500/10 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-[#0f1115]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-50"&gt;Spin Club&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30"&gt;2026 Edition&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400"&gt;Weekly Album Log &amp;bull; 8 Listeners&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- View Switcher + Actions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-wrap items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Feed vs Club Wrapped Toggle --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="inline-flex rounded-xl bg-[#181b22] p-1 border border-[#2b303d]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="tab-feed" onclick="switchView('feed')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500 text-stone-950 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Feed</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="tab-wrapped" onclick="switchView('wrapped')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-400 hover:text-stone-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Club Wrapped</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Import .xlsx Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#181b22] hover:bg-[#20242e] text-stone-200 border border-[#2b303d] transition-colors" title="Import your multi-tab One New Album .xlsx file"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="hidden md:inline"&gt;Import .xlsx&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="file" id="xlsx-import-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Export .xlsx Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="exportToExcel()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#181b22] hover:bg-[#20242e] text-stone-200 border border-[#2b303d] transition-colors" title="Download multi-tab Excel workbook + Master Glide sheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="hidden md:inline"&gt;Export .xlsx&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Log Album Primary CTA --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="openReviewModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-lg shadow-amber-500/20 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Log Album&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Main Content Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==================== FEED VIEW ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-feed" class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Member Filter Pills Strip --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar pb-1" id="member-pills"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated dynamically by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Search, Overlap Toggle &amp; Sort Controls --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Search Input --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="text"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="search-input"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder="Search albums, artists, favorite tracks, or review notes..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>oninput="handleSearchInput(this.value)"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full pl-10 pr-4 py-2 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500/60 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Group Overlaps Toggle --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="overlap-toggle-btn"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="toggleOverlapFilter()"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[#2b303d] bg-[#0f1115] text-stone-300 hover:border-amber-500/40 transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="w-2 h-2 rounded-full bg-rose-400"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Group Overlaps Only&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="overlap-count-badge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-[#20242e] text-stone-300"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Sort Dropdown --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="sort-select"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onchange="handleSortChange(this.value)"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#0f1115] border border-[#2b303d] text-stone-200 focus:outline-none focus:border-amber-500/60"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="newest"&gt;Week: Newest First&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="oldest"&gt;Week: Oldest First&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="year-desc"&gt;Release Year: Newest&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="year-asc"&gt;Release Year: Classic&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Reset Demo Data --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="confirmResetDemo()"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="px-3 py-2 rounded-xl text-xs font-medium text-stone-400 hover:text-stone-200 hover:bg-[#20242e] transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title="Restore starter reviews"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Reset Demo</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Active Filter Summary --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-between text-xs text-stone-400 px-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="results-summary"&gt;Showing 16 album reviews&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="hidden sm:block"&gt;Tip: Click any &lt;span class="text-rose-300 font-medium"&gt;Group Overlap&lt;/span&gt; badge to compare takes side-by-side.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Review Cards Grid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="reviews-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated dynamically by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==================== CLUB WRAPPED / STATS VIEW ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-wrapped" class="hidden space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-gradient-to-br from-[#1c1f29] via-[#181b22] to-[#14161c] border border-amber-500/25 rounded-3xl p-6 sm:p-8 shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#2b303d] pb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-semibold uppercase tracking-widest text-amber-400"&gt;2026 Listening Telemetry&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-50 mt-1"&gt;Spin Club Wrapped&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-stone-400 mt-1"&gt;Live stats across all logged albums, shared listens, and release eras.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="exportToExcel()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Export Glide-Ready .xlsx</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Top KPI Cards --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="wrapped-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Populated dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Leaderboard &amp; Decade Breakdown --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Member Leaderboard --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-2xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="font-serif text-xl font-bold text-stone-100 mb-1"&gt;Reviews by Member&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 mb-5"&gt;Total albums logged and positive recommendation rate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="wrapped-leaderboard" class="space-y-3.5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Release Decade Chart --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-2xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="font-serif text-xl font-bold text-stone-100 mb-1"&gt;Release Era Breakdown&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 mb-5"&gt;Which decades the club has been spinning most&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="wrapped-decades" class="space-y-3.5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Shared Club Albums Showcase --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-2xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-serif text-xl font-bold text-stone-100 mb-1"&gt;Shared Club Listens (Overlaps)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-xs text-stone-400 mb-5"&gt;Albums reviewed by two or more friends—click any album to compare reviews side-by-side&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="wrapped-overlaps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ==================== LOG / EDIT ALBUM MODAL ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="review-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl my-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-between border-b border-[#2b303d] pb-4 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 id="modal-title" class="font-serif text-2xl font-bold text-stone-50"&gt;Log Weekly Album&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 mt-0.5"&gt;Auto-fetches high-res cover art &amp;amp; release year from iTunes&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="closeReviewModal()" class="p-2 rounded-xl text-stone-400 hover:text-stone-100 hover:bg-[#20242e]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="review-form" onsubmit="saveReviewForm(event)" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="hidden" id="form-id" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Row 1: Member &amp; Week Date --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5"&gt;Club Member&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="form-member" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Bryan"&gt;Bryan&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Nina"&gt;Nina&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="BK"&gt;BK&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="My-Lan"&gt;My-Lan&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Mike"&gt;Mike&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Gaby"&gt;Gaby&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Erin"&gt;Erin&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Josh"&gt;Josh&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5"&gt;Week Date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="date" id="form-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Row 2: Album, Artist &amp; Live Artwork Preview --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row gap-4 items-start bg-[#0f1115] p-3.5 rounded-2xl border border-[#2b303d]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Artwork Thumbnail Preview --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-24 h-24 rounded-xl overflow-hidden bg-[#181b22] border border-[#2b303d] shrink-0 relative flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img id="form-artwork-preview" src="" alt="Cover preview" class="w-full h-full object-cover hidden" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="form-artwork-fallback" class="w-full h-full vinyl-groove flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="w-6 h-6 rounded-full bg-amber-500/80 border-2 border-[#0f1115]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 w-full space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="block text-xs font-medium text-stone-400 mb-1"&gt;Album Title *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="form-album" required placeholder="e.g. Secret Love" oninput="debouncedModalLookup()" class="w-full px-3 py-2 rounded-xl bg-[#181b22] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="block text-xs font-medium text-stone-400 mb-1"&gt;Artist *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="form-artist" required placeholder="e.g. Dry Cleaning" oninput="debouncedModalLookup()" class="w-full px-3 py-2 rounded-xl bg-[#181b22] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-wrap items-center justify-between gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="text-xs text-stone-400"&gt;Release Year:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="form-year" placeholder="2026" class="w-20 px-2.5 py-1 rounded-lg bg-[#181b22] border border-[#2b303d] text-xs text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="triggerManualArtworkLookup()" id="lookup-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Auto-Fill Cover &amp;amp; Year&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="hidden" id="form-artwork-url" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Row 3: Fav Songs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5"&gt;Favorite Song(s) &lt;span class="text-stone-500 font-normal lowercase"&gt;(comma or semicolon separated)&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="form-songs" placeholder="e.g. Secret Love, Cruise Ship Designer, Hit my Head All Day" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Row 4: Comments --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5"&gt;Review &amp;amp; Comments *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="form-comments" rows="5" required placeholder="Write your thoughts, standout moments, vibes, or context..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 leading-relaxed focus:outline-none focus:border-amber-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Row 5: Recommend? --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5"&gt;Recommend?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex flex-col sm:flex-row gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="form-recommend" required placeholder="e.g. Huge Yes! Or tag a friend..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0f1115] border border-[#2b303d] text-sm text-stone-100 focus:outline-none focus:border-amber-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-1.5 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="setRecommendQuick('Huge Yes!')" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25"&gt;Huge Yes!&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="setRecommendQuick('Yes')" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20"&gt;Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="setRecommendQuick('Mixed / Niche')" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25"&gt;Mixed&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="setRecommendQuick('Skip')" class="px-2.5 py-2 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25"&gt;Skip&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Footer Actions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-end gap-3 pt-3 border-t border-[#2b303d]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="closeReviewModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-[#20242e] transition-colors"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-lg shadow-amber-500/20 transition-all"&gt;Save Review&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ==================== GROUP OVERLAP COMPARISON MODAL ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="overlap-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl my-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-start justify-between gap-4 border-b border-[#2b303d] pb-5 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img id="overlap-modal-cover" src="" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-[#2b303d] bg-[#0f1115]" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Group Overlap &amp;bull; Side-by-Side Takes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 id="overlap-modal-album" class="font-serif text-2xl sm:text-3xl font-bold text-stone-50"&gt;Album Title&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="overlap-modal-artist" class="text-sm text-stone-400"&gt;Artist &amp;bull; Year&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="closeOverlapModal()" class="p-2 rounded-xl text-stone-400 hover:text-stone-100 hover:bg-[#20242e]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="overlap-modal-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-h-[65vh] overflow-y-auto pr-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Side-by-side comparison cards injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ==================== CONFIRM RESET MODAL ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-[#181b22] border border-[#2b303d] rounded-2xl max-w-md w-full p-6 shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="font-serif text-xl font-bold text-stone-50"&gt;Reset to Demo Reviews?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-stone-400 mt-2"&gt;This will replace any imported or newly logged reviews in local storage with the 16 starter reviews from your 2026 sheet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-end gap-3 mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-300 hover:bg-[#20242e]"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="executeResetDemo()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 hover:bg-rose-400 text-white"&gt;Reset Data&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 1. CONSTANTS &amp; INITIAL STARTER DATASET (16 Authentic Reviews)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'spin_club_2026_reviews_v1';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ARTWORK_CACHE_KEY = 'spin_club_artwork_cache_v1';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CLUB_MEMBERS = ['Bryan', 'Nina', 'BK', 'My-Lan', 'Mike', 'Gaby', 'Erin', 'Josh'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const MEMBER_COLORS = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Bryan':<span class="Apple-converted-space">  </span>{ bg: 'bg-amber-500/20', <span class="Apple-converted-space">  </span>text: 'text-amber-300', <span class="Apple-converted-space">  </span>border: 'border-amber-500/40', <span class="Apple-converted-space">  </span>dot: 'bg-amber-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Nina': <span class="Apple-converted-space">  </span>{ bg: 'bg-rose-500/20',<span class="Apple-converted-space">    </span>text: 'text-rose-300',<span class="Apple-converted-space">    </span>border: 'border-rose-500/40',<span class="Apple-converted-space">    </span>dot: 'bg-rose-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'BK': <span class="Apple-converted-space">    </span>{ bg: 'bg-emerald-500/20', text: 'text-emerald-300', border: 'border-emerald-500/40', dot: 'bg-emerald-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'My-Lan': { bg: 'bg-purple-500/20',<span class="Apple-converted-space">  </span>text: 'text-purple-300',<span class="Apple-converted-space">  </span>border: 'border-purple-500/40',<span class="Apple-converted-space">  </span>dot: 'bg-purple-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Mike': <span class="Apple-converted-space">  </span>{ bg: 'bg-sky-500/20', <span class="Apple-converted-space">    </span>text: 'text-sky-300', <span class="Apple-converted-space">    </span>border: 'border-sky-500/40', <span class="Apple-converted-space">    </span>dot: 'bg-sky-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Gaby': <span class="Apple-converted-space">  </span>{ bg: 'bg-orange-500/20',<span class="Apple-converted-space">  </span>text: 'text-orange-300',<span class="Apple-converted-space">  </span>border: 'border-orange-500/40',<span class="Apple-converted-space">  </span>dot: 'bg-orange-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Erin': <span class="Apple-converted-space">  </span>{ bg: 'bg-teal-500/20',<span class="Apple-converted-space">    </span>text: 'text-teal-300',<span class="Apple-converted-space">    </span>border: 'border-teal-500/40',<span class="Apple-converted-space">    </span>dot: 'bg-teal-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Josh': <span class="Apple-converted-space">  </span>{ bg: 'bg-indigo-500/20',<span class="Apple-converted-space">  </span>text: 'text-indigo-300',<span class="Apple-converted-space">  </span>border: 'border-indigo-500/40',<span class="Apple-converted-space">  </span>dot: 'bg-indigo-400' }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STARTER_REVIEWS = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-1',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Bryan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-05',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Cartoon Darkness',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Amyl and The Sniffers',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'U Should Not Be Doing That, Chewing Gum, Big Dreams',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2024',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Oh man. I hadn't heard of them before but our wedding photographer Ashley featured one of their songs in a reel she made showcasing her year on Insta. I heard like two lines and immediately looked them up. Been obsessed, listened to this album on repeat all week. Bought the vinyl already because I wanted to play it at our company's holiday party. They're so sick. Australian Punk— Loud, bratty, angry, funny, immature, sexy. "Life is short, life is fun. And I'm young and so dumb." It's got everything I like from female-led punk groups. Similar vibes to Bratmobile or Bikini Kill. Just a great energy and sound and earworm lyrics. Gaby told me my 2026 horoscope said this was going to be my "Villain Year," and this is the perfect album to kick it off.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Absolutely! Nina and BK especially',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-2',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Bryan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-12',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Secret Love',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Dry Cleaning',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Secret Love, Hit my Head All Day, Cruise Ship Designer',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Incredible start to the year! This could easily land high on my best of the year list. I'm a big fan of Dry Cleaning and their third album here marks a huge maturation in their sound. Out of the garage and into more 70s sounding psychedelic folk rock. They still employ incredible songwriting (Cruise Ship Designer is hilarious and inspired. Writing the entire song from the perspective of a man who designs cruise ships.) Poems with incredible licks behind them, such a unique sound. But they are trying new things on this record. The title track Secret Love is an amazing new step from them, launching into an ethereal voice that's like a lullaby and a spell. Reminds me of The Wicker Man, very 70s uk sound. They are just getting better and better, nobody else like them really.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-3',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'BK',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-12',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Secret Love',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Dry Cleaning',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: "Secret Love, Let Me Grow and You'll See The Fruit",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Dry Cleaning continue to find surprising ways to evolve their formula. Production from one of my favorite artists "Cate Le Bon" pushes the band into tighter more cohesive territory in my opinion. If you hear the songs I recommend in the other column, you'll hear how tight they have gotten together. The singing fits into the chords like a puzzle piece, rather than a separate entity. I believe they just get better and better with each release.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes, could work as a perfect gateway to their other work.!',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-4',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'BK',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-02-23',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: "Nothing's About To Happen To Me",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Mitski',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: "I'll Change For You",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Will end up being on my favorites of the year list. Ending this series of Mitski on basically a perfect note. From the chords to cheeky and emotional lyrics about isolation, this is a home run for me. A quick listen that packs so much into the 34 minute runtime. Takes multiple listens to unravel. Highly recommend diving into it. Works perfect as an entry point.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Huge Yes',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-5',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Nina',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-05',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Graceland (25th Anniversary Deluxe Edition)',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Paul Simon',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'You Can Call Me Al, Diamonds on the Soles of Her Shoes - Alternative, Gumboots',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '1986',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Incredible start to the year!!! One of those classics I just never got around to before now. I'd never heard of Worldbeat as a genre before, looking forward to exploring that a bit more. Was reading into some of the background on the album because I was hearing the South African influence and there's a lot of interesting dialogue there also.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yessss',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-6',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Nina',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-03-02',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'The Mountain',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Gorillaz',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Orange County, The Mountain, The Manifesto, Delirium, The Shadowy Light',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Thankful that I read Mike's review before I dived into this one! It's such a good album but knowing some of the backstory made it that much better. Honestly no notes, Mike said everything better than I think I'd be able to lol! It's great from start to finish, and especially all together in one sitting.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yesss',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-7',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Mike',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-03-02',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'The Mountain',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Gorillaz',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'The Mountain, The Moon Cave, The God of Lying, The Manifesto',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `This album is wicked exciting, its brand new so im still processing all of it but dang! Its heavily influenced by Indian music and features a ton of Indian musicians. It doesn't feel like the classic "British band goes to India and slaps a sitar on a song" but rather an admiration of that music by letting it breathe. It flows like one big song with musical motifs and interludes, with a central theme of accepting death and grief. The internet is saying its their best since Plastic Beach and I might have to agree, its a beautiful piece of music front to back. Very fun to be so obsessed with a Gorillaz album in 2026.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Big Yes',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-8',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Mike',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-19',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Getz/Gilberto',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Stan Getz, Joao Gilberto',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'The Girl From Ipanema, Corcovado (Quiet Nights of Quiet Stars), O Grande Amor',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '1964',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Bought a cheap nylon string guitar recently and I've been learning how to play bossa nova, so I had to give THE bossa album a listen. The genre has been watered down so deeply in American media that its hard to unlearn it as being background muzak, but this album is soo good at capturing that wistful feeling of walking around on a summer night with no set destination. Plus I mean cmon, The Girl From Ipanema is the yearning anthem of all time.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-9',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'My-Lan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-03-02',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Imaginal Disk',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Magdalena Bay',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'She Looked Like Me! ; Fear, Sex',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2024',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `You feel like you're at a concert in all the best ways. Folks don't make albums like this anymore! Potent and rich, "Imaginal Disk" is both inspiring and satisfyingly cohesive and I got so excited after a listen I had to write this review early. Some of the transitions between songs really speak to the intent behind this album, as an ode and journey the band has had (which is obvious even to a new listener like me).`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes!! Top rec of the year thus far.',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-10',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'My-Lan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-02-23',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'moisturizer',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Wet Leg',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: "Liquidize, Jennifer's Body",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2025',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Clever and energetic, this album has such a strong start - Wet Leg captures cool girl energy to the max. Mangetout is obviously having a moment because of its feature on Heated Rivalry, and its wordplay definitely stands out given the bilingual insinuation. Definitely found myself wanting to eat all of this album up.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'YES',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-11',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Gaby',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-12',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Life &amp; Love',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Skinshape',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: "Don't Call My Name, Penny In A Well, I Won't Be There",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2017',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Absolutely love this album. It sways between eerie, moody, fluid romance, and light upbeat funk. Each song is unique yet they ride so well together when played back to back. You could go through melancholy, joy, regret, and ease simply from listening to this album. Every member of the band has multiple moments to shine. Truly fantastic.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Abso-LUTELY!',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-12',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Gaby',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-02-02',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Peanut',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Otto Benson',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Mr.Peanut',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2025',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Fun and funky album, I really enjoyed it. When we were listening to this, we were driving from Syracuse to Buffalo with snow everywhere and it was oddly a great match together. The mildly upbeat energy of the album paired with the eerieness made me see the pure white landscape both uplifting and ominous.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'yeah',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-13',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Bryan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-02-02',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Peanut',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Otto Benson',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Mr Peanut, Red and Neon',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2025',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `This was a really interesting album. Saw it on Pitchfork's best new albums and had to check it out. It became the soundtrack of our trip in NY and we had it playing during our drive to/from Buffalo and Syracuse. Really beautiful and perfect scenery music. Makes everything you're doing feel cinematic, like you're in an indie slice-of-life drama.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes! Nina you should listen to during work',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-14',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Erin',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-26',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Dry',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'PJ Harvey',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'O Stella, Sheela-Na-Gig, Plants And Rags',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '1992',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Stories From The City, Stories From the Sea has been one of my favorite records of all time since I was a teenager, but I haven't listened to PJ Harvey's earlier stuff, which is supposed to be her best. I really enjoyed Dry, it was exactly what I needed. I've been craving some Carrie Brownstein/Corin Tucker-esque vocals; PJ has been around a bit longer and scratches that itch.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes!',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-15',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Erin',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-05',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Baby!',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Dijon',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Baby!, Another baby!, HIGHER!, Yamaha, &amp; FIRE!',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2025',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `I liked Dijon's 2021 album Absolutely and his 2025 release was praised by NPR at the end of last year so I wanted to check it out. It's an experimental album- he blends a lot of genres so it's pretty dissonant. Overall I liked it, I didn't think it was a no skip album but I got into quite a few songs. Will keep in my rotation.`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yep',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rev-16',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: 'Josh',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: '2026-01-05',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: 'Heaven on Top',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: 'Zach Bryan',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: 'Bad News',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: '2026',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: `Packs a large amount of songs into the runtime, but manages to stay interesting through wide use of different instruments`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: 'Yes',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 2. APPLICATION STATE &amp; PERSISTENCE</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let state = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reviews: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>artworkCache: {},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedMember: 'All',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>searchQuery: '',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overlapsOnly: false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sortBy: 'newest',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeView: 'feed',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>expandedCards: {}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const saved = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (saved) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const parsed = JSON.parse(saved);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (Array.isArray(parsed) &amp;&amp; parsed.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.reviews = parsed;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.reviews = [...STARTER_REVIEWS];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.reviews = [...STARTER_REVIEWS];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cachedArt = localStorage.getItem(ARTWORK_CACHE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (cachedArt) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.artworkCache = JSON.parse(cachedArt);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('Failed to load state from localStorage:', err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.reviews = [...STARTER_REVIEWS];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveReviews() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reviews));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('Failed to save reviews:', err);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveArtworkCache() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(ARTWORK_CACHE_KEY, JSON.stringify(state.artworkCache));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('Failed to save artwork cache:', err);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 3. HELPER FUNCTIONS (Normalization, Overlaps, Badges, Formatting)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function normalizeAlbumKey(album, artist) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cleanAlbum = (album || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cleanArtist = (artist || '').toLowerCase().replace(/^the\s+/i, '').replace(/[^a-z0-9]/g, '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `${cleanAlbum}::${cleanArtist}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getOverlapMap() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const map = {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews.forEach(rev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!rev.album || !rev.artist) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const key = normalizeAlbumKey(rev.album, rev.artist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!map[key]) map[key] = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>map[key].push(rev);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return map;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function classifyRecommend(recText) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = (recText || '').trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!text) return { style: 'bg-stone-800 text-stone-300 border-stone-700', icon: '•' };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (text.startsWith('no') || text.includes('skip') || text.includes('pass') || text.includes("wouldn't")) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { style: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: '✕' };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (text.includes('mixed') || text.includes('maybe') || text.includes('niche') || text.includes('partial')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { style: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: '~' };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (text.includes('yes') || text.includes('yep') || text.includes('yeah') || text.includes('abso') || text.includes('huge') || text.includes('must')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { style: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: '★' };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { style: 'bg-sky-500/15 text-sky-300 border-sky-500/30', icon: '♪' };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatDisplayDate(dateStr) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!dateStr) return 'Unknown Week';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parts = dateStr.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (parts.length !== 3) return dateStr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isNaN(d.getTime())) return dateStr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function parseSongsList(songsStr) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!songsStr) return [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return songsStr</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.split(/[,;]+/)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(s =&gt; s.trim())</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showToast(message, type = 'info') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('toast-container');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const toast = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const colors = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>info: 'bg-[#20242e]/95 border-amber-500/40 text-stone-100'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>toast.innerHTML = `&lt;span&gt;${escapeHtml(message)}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.appendChild(toast);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.style.opacity = '0';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.style.transform = 'translateY(8px)';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; toast.remove(), 300);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 3600);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(str || '')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&amp;/g, '&amp;amp;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&lt;/g, '&amp;lt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&gt;/g, '&amp;gt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/"/g, '&amp;quot;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/'/g, '&amp;#39;');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 4. AUTOMATIC ITUNES COVER ART &amp; RELEASE YEAR LOOKUP</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function fetchAlbumMetadata(album, artist) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const key = normalizeAlbumKey(album, artist);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.artworkCache[key]) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return state.artworkCache[key];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const query = encodeURIComponent(`${album} ${artist}`.trim());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const response = await fetch(`https://itunes.apple.com/search?term=${query}&amp;entity=album&amp;limit=1`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!response.ok) throw new Error('iTunes API network error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = await response.json();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (data.results &amp;&amp; data.results.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const item = data.results[0];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const highResArt = item.artworkUrl100</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? item.artworkUrl100.replace('100x100bb', '600x600bb')</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const releaseYear = item.releaseDate</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? item.releaseDate.substring(0, 4)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const result = { artworkUrl: highResArt, year: releaseYear };</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.artworkCache[key] = result;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveArtworkCache();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return result;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Silent graceful fallback to vinyl graphic</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { artworkUrl: '', year: '' };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Hydrate starter or imported cards in the background with rate-friendly batching</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function hydrateMissingArtwork() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const missing = state.reviews.filter(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (r.artworkUrl) return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const key = normalizeAlbumKey(r.album, r.artist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return !state.artworkCache[key];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Deduplicate by album+artist so we only query once per unique album</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const uniquePairs = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const seen = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const r of missing) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const k = normalizeAlbumKey(r.album, r.artist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!seen.has(k) &amp;&amp; r.album &amp;&amp; r.artist) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>seen.add(k);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>uniquePairs.push({ album: r.album, artist: r.artist, key: k });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const pair of uniquePairs.slice(0, 25)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meta = await fetchAlbumMetadata(pair.album, pair.artist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (meta.artworkUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let updated = false;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.reviews.forEach(rev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (normalizeAlbumKey(rev.album, rev.artist) === pair.key &amp;&amp; !rev.artworkUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>rev.artworkUrl = meta.artworkUrl;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (!rev.year &amp;&amp; meta.year) rev.year = meta.year;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>updated = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (updated) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await new Promise(res =&gt; setTimeout(res, 180));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 5. RENDERING: MEMBER PILLS, REVIEW CARDS, OVERLAP MODAL, WRAPPED STATS</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderMemberPills() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('member-pills');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const counts = { All: state.reviews.length };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>CLUB_MEMBERS.forEach(m =&gt; counts[m] = 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>counts[r.member] = (counts[r.member] || 0) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const allMembers = ['All', ...Object.keys(counts).filter(k =&gt; k !== 'All')];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = allMembers.map(member =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isActive = state.selectedMember === member;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const theme = MEMBER_COLORS[member] || { dot: 'bg-amber-400' };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const count = counts[member] || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="selectMemberFilter('${escapeHtml(member)}')"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${</p>
+<p class="p1"><span class="Apple-converted-space">              </span>isActive</p>
+<p class="p1"><span class="Apple-converted-space">                </span>? 'bg-amber-500 text-stone-950 border-amber-400 shadow-md shadow-amber-500/20 font-semibold'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>: 'bg-[#181b22] text-stone-300 border-[#2b303d] hover:border-stone-500'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${member !== 'All' ? `&lt;span class="w-2 h-2 rounded-full ${isActive ? 'bg-stone-950' : theme.dot}"&gt;&lt;/span&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${escapeHtml(member)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="px-1.5 py-0.2 rounded-full text-[11px] ${</p>
+<p class="p1"><span class="Apple-converted-space">              </span>isActive ? 'bg-stone-950/20 text-stone-950' : 'bg-[#0f1115] text-stone-400'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}"&gt;${count}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getFilteredReviews() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapMap = getOverlapMap();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const query = state.searchQuery.trim().toLowerCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let filtered = state.reviews.filter(rev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.selectedMember !== 'All' &amp;&amp; rev.member !== state.selectedMember) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.overlapsOnly) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const key = normalizeAlbumKey(rev.album, rev.artist);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const group = overlapMap[key] || [];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const uniqueReviewers = new Set(group.map(g =&gt; g.member));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (uniqueReviewers.size &lt; 2) return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (query) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const haystack = `${rev.album} ${rev.artist} ${rev.favSongs} ${rev.comments} ${rev.member} ${rev.recommend}`.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!haystack.includes(query)) return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>filtered.sort((a, b) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.sortBy === 'newest') return (b.date || '').localeCompare(a.date || '');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.sortBy === 'oldest') return (a.date || '').localeCompare(b.date || '');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.sortBy === 'year-desc') return (Number(b.year) || 0) - (Number(a.year) || 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.sortBy === 'year-asc') return (Number(a.year) || 9999) - (Number(b.year) || 9999);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return filtered;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderFeed() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMemberPills();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapMap = getOverlapMap();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Calculate total unique overlapping albums for badge</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapAlbumKeys = Object.keys(overlapMap).filter(k =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const reviewers = new Set(overlapMap[k].map(x =&gt; x.member));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return reviewers.size &gt;= 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('overlap-count-badge').textContent = overlapAlbumKeys.length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const toggleBtn = document.getElementById('overlap-toggle-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.overlapsOnly) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toggleBtn.classList.add('border-rose-500/60', 'bg-rose-500/15', 'text-rose-200');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toggleBtn.classList.remove('bg-[#0f1115]', 'text-stone-300');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toggleBtn.classList.remove('border-rose-500/60', 'bg-rose-500/15', 'text-rose-200');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toggleBtn.classList.add('bg-[#0f1115]', 'text-stone-300');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const filtered = getFilteredReviews();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('results-summary').textContent = `Showing ${filtered.length} review${filtered.length === 1 ? '' : 's'}${state.selectedMember !== 'All' ? ` by ${state.selectedMember}` : ''}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById('reviews-grid');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (filtered.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-full bg-[#181b22] border border-[#2b303d] rounded-3xl p-12 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-14 h-14 rounded-full vinyl-groove border border-amber-500/30 mx-auto mb-4 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="w-4 h-4 rounded-full bg-amber-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-serif text-xl font-bold text-stone-100"&gt;No records match those filters&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-stone-400 mt-1 max-w-md mx-auto"&gt;Try clearing your search query, toggling off Group Overlaps, or logging a new weekly album.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="clearAllFilters()" class="mt-5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors"&gt;Clear Filters&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = filtered.map(rev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mColor = MEMBER_COLORS[rev.member] || MEMBER_COLORS['Bryan'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recBadge = classifyRecommend(rev.recommend);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const songs = parseSongsList(rev.favSongs);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const key = normalizeAlbumKey(rev.album, rev.artist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cachedArt = rev.artworkUrl || (state.artworkCache[key] &amp;&amp; state.artworkCache[key].artworkUrl) || '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const groupEntries = overlapMap[key] || [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const otherReviewers = [...new Set(groupEntries.map(g =&gt; g.member))].filter(m =&gt; m !== rev.member);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const hasOverlap = otherReviewers.length &gt; 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isLong = (rev.comments || '').length &gt; 420;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isExpanded = !!state.expandedCards[rev.id];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const displayComment = isLong &amp;&amp; !isExpanded</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? rev.comments.slice(0, 410).trim() + '...'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: rev.comments;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;article class="group bg-[#181b22] hover:bg-[#1b1f27] border border-[#2b303d] hover:border-stone-600/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all shadow-lg shadow-black/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- Top Header: Member Badge, Date, Overlap &amp; Actions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex flex-wrap items-center justify-between gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${mColor.bg} ${mColor.text} ${mColor.border}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="w-1.5 h-1.5 rounded-full ${mColor.dot}"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${escapeHtml(rev.member)}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="text-xs text-stone-400 font-medium"&gt;${formatDisplayDate(rev.date)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${hasOverlap ? `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onclick="openOverlapModal('${escapeHtml(key)}')"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>title="Compare with ${escapeHtml(otherReviewers.join(', '))}"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"&gt;&lt;path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;span&gt;Also spun by ${escapeHtml(otherReviewers.join(', '))}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>` : ''}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;!-- Edit &amp; Delete Icon Buttons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onclick="openReviewModal('${escapeHtml(rev.id)}')" class="p-1.5 rounded-lg text-stone-500 hover:text-amber-300 hover:bg-[#20242e] transition-colors" title="Edit review"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onclick="deleteReview('${escapeHtml(rev.id)}')" class="p-1.5 rounded-lg text-stone-500 hover:text-rose-400 hover:bg-[#20242e] transition-colors" title="Delete review"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- Album Cover + Title / Artist / Release Year --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-start gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-[#0f1115] border border-[#2b303d] shrink-0 relative shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${cachedArt ? `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;img src="${escapeHtml(cachedArt)}" alt="${escapeHtml(rev.album)} cover" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="hidden w-full h-full vinyl-groove vinyl-spin-hover items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div class="w-6 h-6 rounded-full bg-amber-500 border-2 border-[#0f1115]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>` : `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-full h-full vinyl-groove vinyl-spin-hover flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div class="w-6 h-6 rounded-full bg-amber-500 border-2 border-[#0f1115]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>`}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="min-w-0 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="flex flex-wrap items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-50 leading-tight"&gt;${escapeHtml(rev.album)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${rev.year ? `&lt;span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#0f1115] text-stone-400 border border-[#2b303d]"&gt;${escapeHtml(rev.year)}&lt;/span&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p class="text-sm sm:text-base text-amber-400/90 font-medium mt-0.5"&gt;${escapeHtml(rev.artist)}&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;!-- Favorite Tracks Pills --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${songs.length &gt; 0 ? `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-wrap items-center gap-1.5 mt-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;span class="text-[11px] uppercase tracking-wider text-stone-500 font-semibold mr-0.5"&gt;Favs:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>${songs.map(song =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs bg-[#0f1115] text-stone-300 border border-[#2b303d]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;span class="text-amber-400 text-[10px]"&gt;&amp;#9835;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>${escapeHtml(song)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- Editorial Review Body --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-sm sm:text-[15px] text-stone-300 leading-relaxed whitespace-pre-line"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${escapeHtml(displayComment)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${isLong ? `</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onclick="toggleExpandCard('${escapeHtml(rev.id)}')" class="ml-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${isExpanded ? 'Show less' : 'Read full review'}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Footer Verdict Badge --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-5 pt-4 border-t border-[#2b303d]/80 flex items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] uppercase tracking-wider font-semibold text-stone-500"&gt;Recommend?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border ${recBadge.style}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;${recBadge.icon}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;${escapeHtml(rev.recommend || 'No note')}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderWrapped() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const total = state.reviews.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapMap = getOverlapMap();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapKeys = Object.keys(overlapMap).filter(k =&gt; new Set(overlapMap[k].map(x =&gt; x.member)).size &gt;= 2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const uniqueAlbums = Object.keys(overlapMap).length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const positiveCount = state.reviews.filter(r =&gt; classifyRecommend(r.recommend).icon === '★').length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const recRate = total &gt; 0 ? Math.round((positiveCount / total) * 100) : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// KPI Cards</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('wrapped-kpis').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#0f1115] border border-[#2b303d] rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 font-medium"&gt;Total Reviews Logged&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-serif text-3xl font-bold text-amber-400 mt-1"&gt;${total}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#0f1115] border border-[#2b303d] rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 font-medium"&gt;Unique Albums Spun&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-serif text-3xl font-bold text-stone-100 mt-1"&gt;${uniqueAlbums}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#0f1115] border border-[#2b303d] rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 font-medium"&gt;Shared Overlap Albums&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-serif text-3xl font-bold text-rose-400 mt-1"&gt;${overlapKeys.length}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-[#0f1115] border border-[#2b303d] rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-stone-400 font-medium"&gt;Club "Yes" Rate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-serif text-3xl font-bold text-emerald-400 mt-1"&gt;${recRate}%&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Member Leaderboard</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memberStats = {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>CLUB_MEMBERS.forEach(m =&gt; memberStats[m] = { count: 0, yes: 0 });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!memberStats[r.member]) memberStats[r.member] = { count: 0, yes: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>memberStats[r.member].count++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (classifyRecommend(r.recommend).icon === '★') memberStats[r.member].yes++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sortedMembers = Object.entries(memberStats).sort((a, b) =&gt; b[1].count - a[1].count);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const maxCount = Math.max(...sortedMembers.map(m =&gt; m[1].count), 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('wrapped-leaderboard').innerHTML = sortedMembers.map(([member, stat]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pct = Math.round((stat.count / maxCount) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mColor = MEMBER_COLORS[member] || MEMBER_COLORS['Bryan'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between text-xs mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-semibold ${mColor.text}"&gt;${escapeHtml(member)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-stone-400"&gt;${stat.count} album${stat.count === 1 ? '' : 's'} &amp;bull; ${stat.yes} recs&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full h-2.5 rounded-full bg-[#0f1115] overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="h-full rounded-full ${mColor.dot}" style="width: ${pct}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Decade Breakdown</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const decades = {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const yr = parseInt(r.year, 10);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isNaN(yr) &amp;&amp; yr &gt; 1900) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const dec = `${Math.floor(yr / 10) * 10}s`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>decades[dec] = (decades[dec] || 0) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sortedDecades = Object.entries(decades).sort((a, b) =&gt; b[0].localeCompare(a[0]));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const maxDec = Math.max(...sortedDecades.map(d =&gt; d[1]), 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('wrapped-decades').innerHTML = sortedDecades.map(([dec, count]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pct = Math.round((count / maxDec) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between text-xs mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-semibold text-stone-200"&gt;${escapeHtml(dec)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-stone-400"&gt;${count} review${count === 1 ? '' : 's'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full h-2.5 rounded-full bg-[#0f1115] overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="h-full rounded-full bg-amber-500" style="width: ${pct}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Overlaps Grid</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapsContainer = document.getElementById('wrapped-overlaps');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (overlapKeys.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlapsContainer.innerHTML = `&lt;p class="text-sm text-stone-400 col-span-full"&gt;No overlapping albums yet.&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlapsContainer.innerHTML = overlapKeys.map(key =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const group = overlapMap[key];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sample = group[0];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const reviewers = [...new Set(group.map(g =&gt; g.member))];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const art = sample.artworkUrl || (state.artworkCache[key] &amp;&amp; state.artworkCache[key].artworkUrl) || '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="openOverlapModal('${escapeHtml(key)}')" class="text-left bg-[#0f1115] hover:bg-[#20242e] border border-[#2b303d] hover:border-rose-500/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="w-14 h-14 rounded-xl overflow-hidden bg-[#181b22] border border-[#2b303d] shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${art ? `&lt;img src="${escapeHtml(art)}" class="w-full h-full object-cover" /&gt;` : `&lt;div class="w-full h-full vinyl-groove"&gt;&lt;/div&gt;`}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="font-serif font-bold text-stone-100 truncate"&gt;${escapeHtml(sample.album)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-stone-400 truncate"&gt;${escapeHtml(sample.artist)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-[11px] text-rose-300 font-medium mt-1"&gt;Spun by ${escapeHtml(reviewers.join(' &amp; '))}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderCurrentView() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.activeView === 'feed') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderWrapped();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 6. INTERACTION HANDLERS (Filters, Views, Modals, CRUD)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchView(view) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activeView = view;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const feedSec = document.getElementById('view-feed');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wrapSec = document.getElementById('view-wrapped');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tabFeed = document.getElementById('tab-feed');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tabWrap = document.getElementById('tab-wrapped');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (view === 'feed') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>feedSec.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapSec.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tabFeed.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500 text-stone-950 shadow-sm';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tabWrap.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-400 hover:text-stone-100';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>feedSec.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrapSec.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tabWrap.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500 text-stone-950 shadow-sm';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tabFeed.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-400 hover:text-stone-100';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectMemberFilter(member) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.selectedMember = member;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleSearchInput(val) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.searchQuery = val;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleOverlapFilter() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.overlapsOnly = !state.overlapsOnly;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleSortChange(val) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.sortBy = val;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearAllFilters() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.selectedMember = 'All';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.searchQuery = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.overlapsOnly = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('search-input').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleExpandCard(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.expandedCards[id] = !state.expandedCards[id];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeed();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Overlap Side-by-Side Comparison Modal ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openOverlapModal(albumKey) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlapMap = getOverlapMap();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const entries = overlapMap[albumKey] || [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (entries.length === 0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sample = entries[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const art = sample.artworkUrl || (state.artworkCache[albumKey] &amp;&amp; state.artworkCache[albumKey].artworkUrl) || '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('overlap-modal-album').textContent = sample.album;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('overlap-modal-artist').textContent = `${sample.artist}${sample.year ? ' • ' + sample.year : ''}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const coverEl = document.getElementById('overlap-modal-cover');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (art) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>coverEl.src = art;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>coverEl.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>coverEl.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('overlap-modal-grid').innerHTML = entries.map(rev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mColor = MEMBER_COLORS[rev.member] || MEMBER_COLORS['Bryan'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recBadge = classifyRecommend(rev.recommend);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const songs = parseSongsList(rev.favSongs);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-[#0f1115] border border-[#2b303d] rounded-2xl p-5 flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center justify-between gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${mColor.bg} ${mColor.text} ${mColor.border}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="w-1.5 h-1.5 rounded-full ${mColor.dot}"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${escapeHtml(rev.member)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs text-stone-400"&gt;${formatDisplayDate(rev.date)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>${songs.length &gt; 0 ? `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap gap-1.5 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${songs.map(s =&gt; `&lt;span class="px-2 py-0.5 rounded-md text-[11px] bg-[#181b22] text-amber-200/90 border border-[#2b303d]"&gt;&amp;#9835; ${escapeHtml(s)}&lt;/span&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>` : ''}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="text-sm text-stone-300 leading-relaxed whitespace-pre-line"&gt;${escapeHtml(rev.comments)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-4 pt-3 border-t border-[#2b303d] flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] uppercase tracking-wider text-stone-500 font-semibold"&gt;Verdict&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${recBadge.style}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${recBadge.icon} ${escapeHtml(rev.recommend)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('overlap-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeOverlapModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('overlap-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Log / Edit Album Modal ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lookupDebounceTimer = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openReviewModal(editId = null) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('review-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const form = document.getElementById('review-form');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>form.reset();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (editId) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rev = state.reviews.find(r =&gt; r.id === editId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!rev) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('modal-title').textContent = 'Edit Album Review';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-id').value = rev.id;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-member').value = rev.member;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-date').value = rev.date;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-album').value = rev.album;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-artist').value = rev.artist;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-year').value = rev.year || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-songs').value = rev.favSongs || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-comments').value = rev.comments || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-recommend').value = rev.recommend || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setModalArtworkPreview(rev.artworkUrl || '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('modal-title').textContent = 'Log Weekly Album';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-id').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('form-date').value = new Date().toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state.selectedMember !== 'All' &amp;&amp; CLUB_MEMBERS.includes(state.selectedMember)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('form-member').value = state.selectedMember;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setModalArtworkPreview('');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeReviewModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('review-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setRecommendQuick(val) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('form-recommend').value = val;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setModalArtworkPreview(url) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const img = document.getElementById('form-artwork-preview');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fallback = document.getElementById('form-artwork-fallback');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('form-artwork-url').value = url || '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (url) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.src = url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fallback.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.src = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fallback.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function debouncedModalLookup() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearTimeout(lookupDebounceTimer);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lookupDebounceTimer = setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const album = document.getElementById('form-album').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const artist = document.getElementById('form-artist').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (album.length &gt;= 2 &amp;&amp; artist.length &gt;= 2) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>triggerManualArtworkLookup(true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 650);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function triggerManualArtworkLookup(silent = false) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const album = document.getElementById('form-album').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const artist = document.getElementById('form-artist').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!album) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!silent) showToast('Enter an album title first to search iTunes.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.getElementById('lookup-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.querySelector('span').textContent = 'Searching...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const meta = await fetchAlbumMetadata(album, artist);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.querySelector('span').textContent = 'Auto-Fill Cover &amp; Year';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (meta.artworkUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setModalArtworkPreview(meta.artworkUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (meta.year &amp;&amp; !document.getElementById('form-year').value) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('form-year').value = meta.year;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!silent) showToast('Found cover art &amp; release year!', 'success');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (!silent) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('No exact cover found—using vinyl sleeve fallback.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveReviewForm(e) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const id = document.getElementById('form-id').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const entry = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: id || `rev-${Date.now()}`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>member: document.getElementById('form-member').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: document.getElementById('form-date').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>album: document.getElementById('form-album').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artist: document.getElementById('form-artist').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>year: document.getElementById('form-year').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>favSongs: document.getElementById('form-songs').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>comments: document.getElementById('form-comments').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recommend: document.getElementById('form-recommend').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>artworkUrl: document.getElementById('form-artwork-url').value.trim()</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (id) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const idx = state.reviews.findIndex(r =&gt; r.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (idx !== -1) state.reviews[idx] = entry;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast(`Updated ${entry.member}'s review of "${entry.album}"`, 'success');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.reviews.unshift(entry);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast(`Logged "${entry.album}" for ${entry.member}!`, 'success');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closeReviewModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCurrentView();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!entry.artworkUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>hydrateMissingArtwork();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteReview(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const target = state.reviews.find(r =&gt; r.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!target) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews = state.reviews.filter(r =&gt; r.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast(`Removed "${target.album}" (${target.member})`, 'info');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function confirmResetDemo() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('reset-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeResetModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('reset-modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function executeResetDemo() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.reviews = [...STARTER_REVIEWS];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closeResetModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hydrateMissingArtwork();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Restored 16 starter reviews from your 2026 sheet.', 'success');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 7. MULTI-TAB EXCEL (.XLSX) IMPORT &amp; EXPORT (SheetJS)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function normalizeExcelDate(rawVal) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rawVal) return '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rawVal instanceof Date &amp;&amp; !isNaN(rawVal.getTime())) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return rawVal.toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (typeof rawVal === 'number') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Excel serial date conversion</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const utcDays = Math.floor(rawVal - 25569);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dateObj = new Date(utcDays * 86400 * 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isNaN(dateObj.getTime())) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return dateObj.toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const str = String(rawVal).trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Handle YYYY-MM-DD or MM/DD/YYYY</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parsed = new Date(str);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!isNaN(parsed.getTime()) &amp;&amp; str.length &gt;= 6) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return parsed.toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return str;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleExcelImport(event) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const file = event.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!file) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.onload = function (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const data = new Uint8Array(e.target.result);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const workbook = XLSX.read(data, { type: 'array', cellDates: true });</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const importedReviews = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>workbook.SheetNames.forEach(sheetName =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cleanSheet = sheetName.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Skip master summary tab if re-importing an exported Spin Club workbook</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (cleanSheet.toLowerCase() === 'all reviews') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const worksheet = workbook.Sheets[sheetName];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!rows || rows.length &lt; 2) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Detect header row indices (supports both Date | Album | Artist... and blank col A | Album | Artist...)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const headerRow = rows[0].map(h =&gt; String(h || '').trim().toLowerCase());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const albumIdx = headerRow.findIndex(h =&gt; h.includes('album'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const artistIdx = headerRow.findIndex(h =&gt; h.includes('artist'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const songsIdx = headerRow.findIndex(h =&gt; h.includes('song'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const yearIdx = headerRow.findIndex(h =&gt; h.includes('year'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const commentsIdx = headerRow.findIndex(h =&gt; h.includes('comment'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const recIdx = headerRow.findIndex(h =&gt; h.includes('recommend'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dateIdx = headerRow.findIndex(h =&gt; h.includes('date') || h.includes('week'));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Default column mapping matching One New Album 2026.xlsx (Col A = Date, Col B = Album, Col C = Artist, Col D = Fav Song(s), Col E = Year, Col F = Comments, Col G = Recommend?)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cDate = dateIdx !== -1 ? dateIdx : 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cAlbum = albumIdx !== -1 ? albumIdx : 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cArtist = artistIdx !== -1 ? artistIdx : 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cSongs = songsIdx !== -1 ? songsIdx : 3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cYear = yearIdx !== -1 ? yearIdx : 4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cComments = commentsIdx !== -1 ? commentsIdx : 5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cRec = recIdx !== -1 ? recIdx : 6;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 1; i &lt; rows.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const row = rows[i];</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const album = String(row[cAlbum] || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const artist = String(row[cArtist] || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const comments = String(row[cComments] || '').trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>// Skip empty future week rows that don't have an album or review yet</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (!album &amp;&amp; !comments) continue;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>importedReviews.push({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: `imp-${cleanSheet}-${i}-${Date.now()}`,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>member: cleanSheet,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: normalizeExcelDate(row[cDate]),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>album: album || 'Untitled Entry',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>artist: artist || 'Unknown Artist',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>favSongs: String(row[cSongs] || '').trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>year: String(row[cYear] || '').trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>comments: comments,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>recommend: String(row[cRec] || '').trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>artworkUrl: ''</p>
+<p class="p1"><span class="Apple-converted-space">              </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (importedReviews.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast('No completed album rows found in that spreadsheet.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.reviews = importedReviews;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveReviews();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>hydrateMissingArtwork();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast(`Imported ${importedReviews.length} reviews across ${workbook.SheetNames.length} tabs!`, 'success');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.error('Excel import failed:', err);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast('Could not parse that spreadsheet. Make sure it is a valid .xlsx or .csv file.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>event.target.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.readAsArrayBuffer(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportToExcel() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wb = XLSX.utils.book_new();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. Create individual tabs per member matching their original format</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const membersInDataset = [...new Set([...CLUB_MEMBERS, ...state.reviews.map(r =&gt; r.member)])];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>membersInDataset.forEach(member =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const memberReviews = state.reviews</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.filter(r =&gt; r.member === member)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.sort((a, b) =&gt; (a.date || '').localeCompare(b.date || ''));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sheetData = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>['Date', 'Album', 'Artist', 'Fav Song(s)', 'Year', 'Comments', 'Recommend?'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...memberReviews.map(r =&gt; [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.date || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.album || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.artist || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.favSongs || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.year || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.comments || '',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>r.recommend || ''</p>
+<p class="p1"><span class="Apple-converted-space">            </span>])</p>
+<p class="p1"><span class="Apple-converted-space">          </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const ws = XLSX.utils.aoa_to_sheet(sheetData);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ws['!cols'] = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 13 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 28 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 22 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 34 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 8 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 65 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ wch: 24 }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>XLSX.utils.book_append_sheet(wb, ws, member.slice(0, 31));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 2. Create a unified "All Reviews" master sheet ready for Glide / Pivot Tables</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sortedAll = [...state.reviews].sort((a, b) =&gt; (b.date || '').localeCompare(a.date || ''));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const masterData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>['Date', 'Member', 'Album', 'Artist', 'Fav Song(s)', 'Year', 'Comments', 'Recommend?', 'Artwork URL'],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...sortedAll.map(r =&gt; [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.date || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.member || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.album || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.artist || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.favSongs || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.year || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.comments || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.recommend || '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.artworkUrl || ''</p>
+<p class="p1"><span class="Apple-converted-space">          </span>])</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const masterWs = XLSX.utils.aoa_to_sheet(masterData);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>masterWs['!cols'] = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 13 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 12 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 28 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 22 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 34 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 8 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 65 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 24 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ wch: 45 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>XLSX.utils.book_append_sheet(wb, masterWs, 'All Reviews');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const today = new Date().toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>XLSX.writeFile(wb, `Spin_Club_Album_Log_${today}.xlsx`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Exported multi-tab workbook + All Reviews master tab!', 'success');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('Export failed:', err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Failed to generate Excel export.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 8. INITIALIZATION ON WINDOW LOAD</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loadState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCurrentView();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hydrateMissingArtwork();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
