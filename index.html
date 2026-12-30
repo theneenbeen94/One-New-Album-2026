@@ -39,7 +39,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -158,14 +157,12 @@
       cursor: not-allowed;
     }
 
-    /* Main Layout */
     main {
       max-width: 1120px;
       margin: 0 auto;
       padding: 22px 20px 60px;
     }
 
-    /* Nav Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -188,7 +185,6 @@
       color: #fff;
     }
 
-    /* Controls Bar */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -263,7 +259,6 @@
       gap: 8px;
     }
 
-    /* Review Cards */
     .feed {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -327,6 +322,12 @@
       margin-bottom: 4px;
     }
 
+    .card-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .member-tag {
       font-size: 0.78rem;
       font-weight: 700;
@@ -339,6 +340,20 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .edit-btn {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .edit-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .album-title {
@@ -414,6 +429,15 @@
       margin: 0;
     }
 
+    .comments-placeholder {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-style: italic;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin: 0;
+    }
+
     .empty-state {
       text-align: center;
       padding: 48px 20px;
@@ -423,7 +447,6 @@
       color: var(--text-muted);
     }
 
-    /* Wrapped View */
     .wrapped-controls {
       display: flex;
       align-items: center;
@@ -483,9 +506,7 @@
       font-weight: 800;
     }
 
-    .bar-row {
-      margin-bottom: 10px;
-    }
+    .bar-row { margin-bottom: 10px; }
 
     .bar-label {
       display: flex;
@@ -508,7 +529,6 @@
       border-radius: 999px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -564,6 +584,7 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 18px;
+      flex-wrap: wrap;
     }
 
     .overlap-item {
@@ -621,7 +642,6 @@
       <button class="tab-btn" data-tab="wrapped">Club Wrapped</button>
     </div>
 
-    <!-- FEED VIEW -->
     <section id="feedView">
       <div class="controls">
         <div class="controls-row">
@@ -651,7 +671,6 @@
       <div id="feedGrid" class="feed"></div>
     </section>
 
-    <!-- WRAPPED VIEW -->
     <section id="wrappedView" style="display:none;">
       <div class="wrapped-controls">
         <h2 style="margin:0;">Club Wrapped</h2>
@@ -664,18 +683,19 @@
     </section>
   </main>
 
-  <!-- ADD REVIEW MODAL -->
+  <!-- ADD / EDIT REVIEW MODAL -->
   <div id="addModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>Log Weekly Album Review</h2>
+        <h2 id="modalTitle">Log Weekly Album Review</h2>
         <button id="closeAddModal">✕</button>
       </div>
       <form id="reviewForm">
         <div class="form-grid">
           <div class="field">
             <label for="fMember">Member</label>
-            <select id="fMember" required></select>
+            <input type="text" id="fMember" list="memberOptions" required placeholder="Select or type name" />
+            <datalist id="memberOptions"></datalist>
           </div>
           <div class="field">
             <label for="fDate">Review Date</label>
@@ -710,7 +730,7 @@
           </div>
           <div class="field full">
             <label for="fComments">Comments & Review</label>
-            <textarea id="fComments" rows="5" placeholder="Write your thoughts on the album..."></textarea>
+            <textarea id="fComments" rows="6" placeholder="Write your thoughts on the album..."></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -736,7 +756,6 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // === CONFIGURATION ===
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmAc-Zak5JXZNdcai7ZxGRF0b2SiTBeH_jpLBWoOO6K3VtknvFbZ91cpQwKFS_aI-Khw/exec';
     const DEFAULT_MEMBERS = [];
     const STORAGE_KEY = 'one_new_album_reviews_v1';
@@ -744,10 +763,10 @@
 
     let reviews = [];
     let selectedMember = 'ALL';
+    let editingRowIndex = null;
     let coverCache = JSON.parse(localStorage.getItem(COVER_CACHE_KEY) || '{}');
     let activeCoverFetches = new Set();
 
-    // === HELPERS ===
     function showToast(msg, duration = 3200) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -797,6 +816,15 @@
       return str;
     }
 
+    function toInputDate(dateStr) {
+      if (!dateStr) return '';
+      const str = String(dateStr).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+      return '';
+    }
+
     function getRecommendClass(rec) {
       const r = (rec || '').toLowerCase();
       if (r.includes('must') || r.includes('10/10') || r.includes('strong yes')) return 'rec-must';
@@ -816,7 +844,7 @@
     function getAllMembers() {
       const set = new Set(DEFAULT_MEMBERS);
       reviews.forEach(r => { if (r.member) set.add(r.member.trim()); });
-      return Array.from(set);
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
     }
 
     // === GOOGLE SHEETS SYNC ===
@@ -843,13 +871,13 @@
       }
     }
 
-    async function postSingleReview(review) {
-      setSyncState('syncing', 'Saving to Google Sheet...');
+    async function postReviewPayload(payload) {
+      setSyncState('syncing', payload.action === 'updateReview' ? 'Updating Google Sheet...' : 'Saving to Google Sheet...');
       const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(review)
+        body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
@@ -868,17 +896,9 @@
     }
 
     // === ITUNES COVER ART LOOKUP ===
-    async function fetchAlbumArt(album, artist, imgEl) {
+    async function fetchAlbumArt(album, artist) {
       const key = normalizeKey(album, artist);
-      if (coverCache[key]) {
-        if (coverCache[key] !== 'NONE' && imgEl) {
-          imgEl.src = coverCache[key];
-          imgEl.style.display = 'block';
-          if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'none';
-        }
-        return coverCache[key];
-      }
-      if (activeCoverFetches.has(key)) return null;
+      if (coverCache[key] || activeCoverFetches.has(key)) return;
       activeCoverFetches.add(key);
 
       try {
@@ -895,17 +915,14 @@
             img.style.display = 'block';
             if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
           });
-          return url;
         } else {
           coverCache[key] = 'NONE';
           localStorage.setItem(COVER_CACHE_KEY, JSON.stringify(coverCache));
         }
       } catch (e) {
-        // Ignore artwork errors silently
       } finally {
         activeCoverFetches.delete(key);
       }
-      return null;
     }
 
     // === RENDERING ===
@@ -940,10 +957,8 @@
         });
       });
 
-      const fMember = document.getElementById('fMember');
-      const prev = fMember.value;
-      fMember.innerHTML = members.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      if (prev && members.includes(prev)) fMember.value = prev;
+      document.getElementById('memberOptions').innerHTML =
+        members.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
     }
 
     function getOverlapMap() {
@@ -1004,12 +1019,12 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(r => {
+      grid.innerHTML = filtered.map((r, idx) => {
         const key = normalizeKey(r.album, r.artist);
         const overlaps = overlapMap[key] || [];
         const cachedCover = coverCache[key] && coverCache[key] !== 'NONE' ? coverCache[key] : '';
         const songs = (r.favSongs || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
-        const revYear = getReviewYear(r.date);
+        const canEdit = Boolean(r.rowIndex);
 
         return `
           <article class="card">
@@ -1021,7 +1036,10 @@
               <div class="card-meta">
                 <div class="card-header-row">
                   <span class="member-tag">${escapeHtml(r.member || 'Unknown')}</span>
-                  <span class="review-date">${escapeHtml(formatDisplayDate(r.date))}${revYear ? '' : ''}</span>
+                  <div class="card-header-right">
+                    <span class="review-date">${escapeHtml(formatDisplayDate(r.date))}</span>
+                    ${canEdit ? `<button type="button" class="edit-btn" data-row-index="${r.rowIndex}" title="Edit this review">✎ Edit</button>` : ''}
+                  </div>
                 </div>
                 <h3 class="album-title">${escapeHtml(r.album || 'Untitled Album')}</h3>
                 <p class="artist-line">${escapeHtml(r.artist || 'Unknown Artist')}${r.year ? ` · ${escapeHtml(r.year)}` : ''}</p>
@@ -1035,17 +1053,21 @@
               <div class="fav-songs">
                 ${songs.map(s => `<span class="song-tag" title="Filter by song" data-song="${escapeHtml(s)}">♫ ${escapeHtml(s)}</span>`).join('')}
               </div>` : ''}
-            ${r.comments ? `<p class="comments">${escapeHtml(r.comments)}</p>` : ''}
+            ${r.comments
+              ? `<p class="comments">${escapeHtml(r.comments)}</p>`
+              : `<p class="comments-placeholder">No thoughts added yet${canEdit ? ' — click ✎ Edit above to finish this review.' : '.'}</p>`}
           </article>
         `;
       }).join('');
 
-      // Wire overlap buttons
       grid.querySelectorAll('.badge.overlap').forEach(btn => {
         btn.addEventListener('click', () => openOverlapModal(btn.dataset.overlapKey));
       });
 
-      // Wire song tag quick search
+      grid.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(Number(btn.dataset.rowIndex)));
+      });
+
       grid.querySelectorAll('.song-tag').forEach(tag => {
         tag.addEventListener('click', () => {
           document.getElementById('searchInput').value = tag.dataset.song;
@@ -1053,13 +1075,29 @@
         });
       });
 
-      // Lazy-fetch missing covers
       filtered.slice(0, 40).forEach(r => {
         const key = normalizeKey(r.album, r.artist);
-        if (!coverCache[key] && r.album) {
-          fetchAlbumArt(r.album, r.artist);
-        }
+        if (!coverCache[key] && r.album) fetchAlbumArt(r.album, r.artist);
       });
+    }
+
+    function openEditModal(rowIndex) {
+      const review = reviews.find(r => Number(r.rowIndex) === rowIndex);
+      if (!review) return;
+      editingRowIndex = rowIndex;
+      document.getElementById('modalTitle').textContent = 'Edit Album Review';
+      document.getElementById('saveReviewBtn').textContent = 'Save Changes';
+
+      document.getElementById('fMember').value = review.member || '';
+      document.getElementById('fDate').value = toInputDate(review.date) || new Date().toISOString().slice(0, 10);
+      document.getElementById('fAlbum').value = review.album || '';
+      document.getElementById('fArtist').value = review.artist || '';
+      document.getElementById('fYear').value = review.year || '';
+      document.getElementById('fRecommend').value = review.recommend || '';
+      document.getElementById('fFavSongs').value = review.favSongs || '';
+      document.getElementById('fComments').value = review.comments || '';
+
+      document.getElementById('addModal').classList.add('open');
     }
 
     function openOverlapModal(key) {
@@ -1074,7 +1112,7 @@
           </div>
           ${r.recommend ? `<div style="margin:6px 0;"><span class="badge ${getRecommendClass(r.recommend)}">${escapeHtml(r.recommend)}</span></div>` : ''}
           ${r.favSongs ? `<p style="margin:6px 0; font-size:0.85rem;"><strong>Fav Songs:</strong> ${escapeHtml(r.favSongs)}</p>` : ''}
-          <p style="margin:8px 0 0; white-space:pre-wrap; font-size:0.92rem;">${escapeHtml(r.comments || '(No comments)')}</p>
+          <p style="margin:8px 0 0; white-space:pre-wrap; font-size:0.92rem;">${escapeHtml(r.comments || '(No comments yet)')}</p>
         </div>
       `).join('');
       document.getElementById('overlapModal').classList.add('open');
@@ -1167,9 +1205,7 @@
         const d = XLSX.SSF.parse_date_code(val);
         if (d) return `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
       }
-      if (val instanceof Date && !isNaN(val)) {
-        return val.toISOString().slice(0, 10);
-      }
+      if (val instanceof Date && !isNaN(val)) return val.toISOString().slice(0, 10);
       return String(val).trim();
     }
 
@@ -1179,7 +1215,6 @@
         try {
           const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array', cellDates: true });
           const imported = [];
-
           const hasMaster = wb.SheetNames.includes('All Reviews');
           const sheetsToRead = hasMaster ? ['All Reviews'] : wb.SheetNames;
 
@@ -1192,7 +1227,6 @@
                 const k = keys.find(key => patterns.some(p => key.toLowerCase().includes(p)));
                 return k ? row[k] : '';
               };
-
               const member = String(find(['member', 'person', 'name', 'friend']) || (hasMaster ? '' : sheetName)).trim();
               const album = String(find(['album', 'record', 'title'])).trim();
               const artist = String(find(['artist', 'band'])).trim();
@@ -1201,16 +1235,12 @@
               const year = String(find(['year', 'release'])).trim();
               const comments = String(find(['comment', 'review', 'notes', 'thoughts'])).trim();
               const recommend = String(find(['recommend', 'rec', 'rating'])).trim();
-
               if (!album && !artist && !comments) return;
               imported.push({ member, date, album, artist, favSongs, year, comments, recommend });
             });
           });
 
-          if (!imported.length) {
-            showToast('No review rows found in that file.');
-            return;
-          }
+          if (!imported.length) { showToast('No review rows found in that file.'); return; }
 
           const pushToSheet = confirm(`Found ${imported.length} reviews in "${file.name}".\n\nClick OK to upload all ${imported.length} reviews straight to your shared Google Sheet, or Cancel to preview them locally only.`);
           if (pushToSheet) {
@@ -1244,14 +1274,11 @@
         Recommend: r.recommend || ''
       });
 
-      const masterWs = XLSX.utils.json_to_sheet(reviews.map(formatRow));
-      XLSX.utils.book_append_sheet(wb, masterWs, 'All Reviews');
-
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(reviews.map(formatRow)), 'All Reviews');
       getAllMembers().forEach(member => {
         const mRows = reviews.filter(r => (r.member || '').trim() === member).map(formatRow);
         if (mRows.length) {
-          const ws = XLSX.utils.json_to_sheet(mRows);
-          XLSX.utils.book_append_sheet(wb, ws, member.slice(0, 31));
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mRows), member.slice(0, 31));
         }
       });
 
@@ -1286,9 +1313,11 @@
       if (e.target.files[0]) handleXlsxImport(e.target.files[0]);
     });
 
-    // Add Review Modal
     const addModal = document.getElementById('addModal');
     document.getElementById('addBtn').addEventListener('click', () => {
+      editingRowIndex = null;
+      document.getElementById('modalTitle').textContent = 'Log Weekly Album Review';
+      document.getElementById('saveReviewBtn').textContent = 'Save to Google Sheet';
       document.getElementById('reviewForm').reset();
       document.getElementById('fDate').value = new Date().toISOString().slice(0, 10);
       addModal.classList.add('open');
@@ -1322,9 +1351,9 @@
       e.preventDefault();
       const btn = document.getElementById('saveReviewBtn');
       btn.disabled = true;
-      btn.textContent = 'Saving...';
+      btn.textContent = editingRowIndex ? 'Updating...' : 'Saving...';
 
-      const newReview = {
+      const payload = {
         member: document.getElementById('fMember').value.trim(),
         date: document.getElementById('fDate').value,
         album: document.getElementById('fAlbum').value.trim(),
@@ -1335,26 +1364,26 @@
         comments: document.getElementById('fComments').value.trim()
       };
 
+      if (editingRowIndex) {
+        payload.action = 'updateReview';
+        payload.rowIndex = editingRowIndex;
+      }
+
       try {
-        await postSingleReview(newReview);
+        await postReviewPayload(payload);
         addModal.classList.remove('open');
-        showToast('Saved to Google Sheet!');
+        showToast(editingRowIndex ? 'Review updated in Google Sheet!' : 'Saved to Google Sheet!');
+        editingRowIndex = null;
         await loadFromGoogleSheet();
       } catch (err) {
         console.error(err);
-        reviews.unshift(newReview);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-        addModal.classList.remove('open');
-        refreshUI();
-        setSyncState('offline', 'Saved locally (Sheet sync failed)');
-        showToast('Saved locally—check Apps Script permissions if sync failed.');
+        showToast('Could not sync to Google Sheet—check Apps Script deployment.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save to Google Sheet';
+        btn.textContent = editingRowIndex ? 'Save Changes' : 'Save to Google Sheet';
       }
     });
 
-    // === INIT ===
     loadFromGoogleSheet();
   </script>
 </body>
